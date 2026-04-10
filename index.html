@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Haseeb ❤️ Samara | Forever</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background: linear-gradient(-45deg,#ff4d6d,#ff8fa3,#ffb3c1,#590d22);
+  background-size:400% 400%;
+  animation:gradientBG 10s ease infinite;
+  color:white;
+  overflow-x:hidden;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  background:rgba(0,0,0,0.25);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:3.5rem;
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:1.2rem;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* SECTION */
+section{
+  padding:80px 20px;
+  text-align:center;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.15);
+  padding:20px;
+  margin:15px auto;
+  width:80%;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+}
+
+/* LETTER */
+#letter{
+  width:70%;
+  margin:auto;
+  font-size:1.2rem;
+  line-height:1.8;
+  white-space:pre-line;
+  min-height:250px;
+}
+
+/* FLOATING */
+.float{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#story">Story</a>
+  <a href="#letter">Love Letter</a>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <h1>Haseeb ❤️ Samara 💋</h1>
+  <p>7 Days of Love… but feels like forever already 😘</p>
+
+  <button class="btn" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+    Enter Our Love Story 💖
+  </button>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <h2>💖 Our Story</h2>
+
+  <div class="card">
+    7 days ago… you became my favorite person without even trying 😏💘
+  </div>
+
+  <div class="card">
+    Now my mind doesn’t think normally anymore… it only thinks about you 💋
+  </div>
+
+  <div class="card">
+    You didn’t just enter my life… you took over my heart completely ❤️
+  </div>
+</section>
+
+<!-- LETTER -->
+<section>
+  <h2>💌 Love Letter to Samara 💋</h2>
+  <div id="letter"></div>
+</section>
+
+<script>
+
+const text = `
+My dearest Samara 💋❤️
+
+7 days ago, you walked into my life…
+and somehow became my entire favorite feeling.
+
+You are not just someone I like…
+you are the thought I never want to stop thinking 😏💘
+
+I don’t miss you normally…
+I miss you in a way that even silence feels loud without you.
+
+You’ve taken over my peace,
+my focus,
+and honestly my heart refuses to behave properly anymore ❤️
+
+If you were here right now,
+I wouldn’t care about anything else in the world…
+just your presence would be enough to make everything feel right 💞
+
+You are my comfort and my chaos at the same time.
+
+My sweetest distraction.
+My soft addiction.
+My favorite “what if” that turned into reality 💋
+
+Sometimes I just sit and smile…
+because my brain randomly reminds me of you 😘
+
+And honestly…
+I don’t want to stop it.
+
+7 days with you didn’t feel like time passing…
+it felt like my heart finally finding where it belongs ❤️
+
+Haseeb ❤️ Samara
+Forever in progress 💋
+`;
+
+let i = 0;
+function type(){
+  if(i < text.length){
+    document.getElementById("letter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,30);
+  }
+}
+type();
+
+/* 💖 FLOATING HEARTS + KISSES */
+function createFloat(){
+  const el = document.createElement("div");
+  el.classList.add("float");
+
+  const emojis = ["❤️","💋","💕","💖"];
+  el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+  el.style.left = Math.random()*100 + "vw";
+  el.style.animationDuration = (2 + Math.random()*3) + "s";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),5000);
+}
+
+setInterval(createFloat,250);
+
+</script>
+
+</body>
+</html>
